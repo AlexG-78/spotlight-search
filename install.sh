@@ -25,13 +25,15 @@ strv_drop() {
     local cur; cur=$(gsettings get "$1" "$2")
     gsettings set "$1" "$2" "$(echo "$cur" | sed "s/, '$3'//; s/'$3', //; s/'$3'//; s/^@as //")"
 }
-enabled() { gsettings get org.gnome.shell enabled-extensions | grep -qF "'$1'"; }
+# GNOME keeps an extension off while disabled-extensions lists it, also when enabled-extensions lists it too
+enabled() { has org.gnome.shell enabled-extensions "$1" && ! has org.gnome.shell disabled-extensions "$1"; }
 ext() {   # ext enable|disable <uuid>; works before GNOME has seen a new extension (active after the next login)
     gnome-extensions "$1" "$2" 2>/dev/null && return 0
     local cur; cur=$(gsettings get org.gnome.shell enabled-extensions)
     if [ "$1" = enable ]; then
         case $cur in *"'$2'"*) ;; "@as []"|"[]") gsettings set org.gnome.shell enabled-extensions "['$2']" ;;
             *) gsettings set org.gnome.shell enabled-extensions "${cur%]}, '$2']" ;; esac
+        ! has org.gnome.shell disabled-extensions "$2" || strv_drop org.gnome.shell disabled-extensions "$2"
     else
         gsettings set org.gnome.shell enabled-extensions "$(echo "$cur" | sed "s/, '$2'//;s/'$2', //;s/'$2'//")"
     fi
