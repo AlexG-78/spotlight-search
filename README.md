@@ -4,7 +4,7 @@ A macOS-style search bar for GNOME Shell. Press ⌘Space (Super+Space) to find a
 calculate, run quick actions and paste from your clipboard history.
 
 ![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)
-![GNOME Shell 51](https://img.shields.io/badge/GNOME%20Shell-51-4a86cf)
+![GNOME Shell 50 | 51](https://img.shields.io/badge/GNOME%20Shell-50%20%7C%2051-4a86cf)
 
 <p align="center">
   <img src="docs/screenshot.webp" alt="Spotlight Search, Apps view" width="640">
@@ -29,10 +29,10 @@ calculate, run quick actions and paste from your clipboard history.
 
 | | |
 |---|---|
-| GNOME Shell | 51, Wayland |
+| GNOME Shell | 50 or 51, Wayland |
 | Packages | `gnome-sushi` (Quick Look), `localsearch` (file index), `gir1.2-tsparql-3.0` (index query API) |
 | Installer | Ubuntu or Debian (`apt`); on other distributions use the manual install |
-| Tested on | Ubuntu 26.10, GNOME 51, MacBook Pro 11,5 |
+| Tested on | Ubuntu 26.10, GNOME 51, MacBook Pro 11,5; Ubuntu 26.04, GNOME 50.1 (headless test) |
 
 ## Installation
 
