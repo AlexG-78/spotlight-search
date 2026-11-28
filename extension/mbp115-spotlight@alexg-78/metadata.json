@@ -3,6 +3,7 @@
   "name": "Spotlight Search",
   "description": "A macOS-style search bar for GNOME. A shortcut (Super+Space by default, ⌘Space on a Mac keyboard) opens a glass panel that finds apps, files, settings and actions, runs quick actions with Quick Keys, keeps an opt-in clipboard history and calculates. Leaves the Overview search alone.\n\nBased on Spotlight by itsnin.",
   "shell-version": [
+    "50",
     "51"
   ],
   "url": "https://github.com/AlexG-78/spotlight-search",
