@@ -181,6 +181,9 @@ Turning the history off deletes it.
 For live development, symlink the extension folder to `~/.local/share/gnome-shell/extensions/mbp115-spotlight@alexg-78`;
 the installer keeps an existing symlink. Changes load after the next login.
 
+Maintainer: `git config core.hooksPath .githooks` once per clone turns on the identity guard in `.githooks/` (commits
+and pushes only as AlexG-78 with GitHub's noreply address).
+
 Bug reports and pull requests are welcome. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 Spotlight Search also ships with [mbp115-linux](https://github.com/AlexG-78/mbp115-linux), a kit for MacBook Pro
